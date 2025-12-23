@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Mentor Dashboard | Project Management System</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>PMS</h2>
+        <ul>
+            <li class="active"><i class="fas fa-chart-pie"></i> Dashboard</li>
+            <li><i class="fas fa-users"></i> Assigned Students</li>
+            <li><i class="fas fa-file-alt"></i> Review Reports</li>
+            <li><i class="fas fa-sign-out-alt"></i> Logout</li>
+        </ul>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content">
+
+        <h1><i class="fas fa-chalkboard-teacher"></i> Mentor Dashboard</h1>
+
+        <!-- Cards -->
+        <div class="card-container">
+            <div class="card">
+                <h3>Total Students</h3>
+                <p>5</p>
+            </div>
+
+            <div class="card">
+                <h3>Reports Pending</h3>
+                <p>2</p>
+            </div>
+
+            <div class="card">
+                <h3>Domain</h3>
+                <p>Web Development</p>
+            </div>
+        </div>
+
+        <!-- Chart Section -->
+        <section class="section" id="students">
+            <h2>Student Progress Overview</h2>
+
+            <div class="chart-container">
+                <canvas id="mentorChart"></canvas>
+            </div>
+        </section>
+
+        <!-- Review Section -->
+        <section class="section" id="review">
+            <h2>Review Report</h2>
+            <textarea rows="4" placeholder="Write feedback here..."></textarea>
+            <br><br>
+            <button class="btn btn-primary">Submit Feedback</button>
+        </section>
+
+    </main>
+</div>
+
+<!-- Main JS -->
+<script src="js/main.js"></script>
+
+<!-- Chart Script -->
+<script>
+    const mentorChart = document.getElementById("mentorChart");
+
+    if (mentorChart) {
+        new Chart(mentorChart, {
+            type: "bar",
+            data: {
+                labels: ["Completed", "In Progress", "Pending"],
+                datasets: [{
+                    label: "Students",
+                    data: [2, 2, 1],
+                    backgroundColor: "#3498db"
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: { display: false }
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
